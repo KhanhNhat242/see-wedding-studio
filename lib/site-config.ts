@@ -1,0 +1,94 @@
+/**
+ * NGUỒN DỮ LIỆU DUY NHẤT về doanh nghiệp (xem docs/REQUIREMENTS.md mục 2, 5).
+ * Không hard-code SĐT, link, tên dịch vụ ở nơi khác — luôn import từ file này.
+ */
+
+export const site = {
+  name: 'See Wedding Studio',
+  shortName: 'See',
+  province: 'Bắc Giang',
+  phone: '0348991992',
+  phoneDisplay: '0348 991 992',
+  links: {
+    tel: 'tel:0348991992',
+    zalo: 'https://zalo.me/0348991992',
+    facebook: 'https://www.facebook.com/seewedding.vn',
+    maps: 'https://maps.app.goo.gl/u81LjX5v3Mi7VqiD6',
+  },
+  // [CẦN BỔ SUNG: địa chỉ chữ cụ thể của studio — hiện chỉ có link Google Maps]
+  address: null as string | null,
+  // [CẦN BỔ SUNG: giờ mở cửa]
+  openingHours: null as string | null,
+  logo: {
+    dark: '/images/brand/logo-den.png',
+    light: '/images/brand/logo-trang.png',
+    width: 836,
+    height: 534,
+  },
+} as const
+
+/** 6 dịch vụ — giữ NGUYÊN VĂN và ĐÚNG THỨ TỰ theo phiếu (REQUIREMENTS mục 5). */
+export const services = [
+  // summary: mô tả trung tính chính dịch vụ đó là gì — không giá, không số liệu, không cam kết
+  { id: 'studio', name: 'Chụp ảnh cưới studio', summary: 'Chụp trong phòng chụp, theo các concept dựng sẵn của\u00A0studio.' },
+  { id: 'ngoai-canh', name: 'Chụp ảnh cưới ngoại cảnh', summary: 'Chụp tại điểm du lịch, cảnh quan hai bạn yêu\u00A0thích.' },
+  { id: 'thue-vay', name: 'Cho thuê váy cưới', summary: 'Thuê riêng váy cưới, áo dài cưới — xem mẫu ở kho váy bên\u00A0dưới.' },
+  { id: 'makeup', name: 'Makeup cô dâu', summary: 'Trang điểm cô dâu cho buổi chụp hoặc ngày\u00A0cưới.' },
+  { id: 'ngay-cuoi', name: 'Ảnh ngày cưới', summary: 'Ghi lại lễ cưới và tiệc cưới trong ngày trọng\u00A0đại.' },
+  { id: 'gia-dinh', name: 'Chụp ảnh gia đình', summary: 'Ảnh kỷ niệm cho cả nhà, từ ông bà đến các\u00A0con.' },
+] as const
+
+export type ServiceId = (typeof services)[number]['id']
+
+/** Giá chưa có trong phiếu → luôn hiển thị câu này (REQUIREMENTS mục 5). */
+export const priceNote = 'Liên hệ để nhận báo giá'
+
+/**
+ * Menu: trang chủ hiện là landing page một trang (xem nhật ký thay đổi 23/12/2026)
+ * nên điều hướng bằng anchor. Khi có trang con, đổi href sang route tương ứng.
+ */
+export const navItems = [
+  { label: 'Trang chủ', href: '#trang-chu' },
+  { label: 'Bộ sưu tập', href: '#bo-suu-tap' },
+  { label: 'Kho váy cưới', href: '#kho-vay-cuoi' },
+  { label: 'Đặt lịch', href: '#dat-lich' },
+  { label: 'Liên hệ', href: '#lien-he' },
+] as const
+
+/**
+ * Nội dung chữ của trang chủ.
+ * [CẦN BỔ SUNG: đoạn giới thiệu chính thức / USP từ khách] — các câu dưới đây
+ * là câu chữ trung tính cho bản demo, không chứa số liệu hay cam kết.
+ */
+export const homeCopy = {
+  hero: {
+    kicker: 'See Wedding Studio · Bắc\u00A0Giang',
+    // Hai vế tách dòng ở dấu phẩy — tránh ngắt giữa cụm "lưu giữ"
+    title: ['Khoảnh khắc yêu thương,', 'lưu giữ trọn vẹn'],
+    // \u00A0 giữ cụm từ ghép (cô dâu, nhẹ nhàng) không bị tách dòng
+    lead: 'Ảnh cưới studio, ngoại cảnh, thuê váy và makeup cô\u00A0dâu — nhẹ\u00A0nhàng, tinh tế, đúng chất riêng hai bạn.',
+  },
+  intro: {
+    title: 'Nhẹ nhàng trong từng khung hình',
+    body: 'See Wedding Studio là studio ảnh cưới tại Bắc\u00A0Giang, đồng hành cùng các cặp đôi từ buổi chụp ảnh, chọn váy, makeup đến ngày\u00A0cưới — nhẹ\u00A0nhàng, chỉn\u00A0chu và đúng phong cách riêng.',
+  },
+  services: {
+    title: 'Dịch vụ dành cho đôi mình',
+    note: 'Mỗi dịch vụ đều đặt riêng được. Giá theo từng nhu cầu — liên hệ để nhận báo\u00A0giá.',
+  },
+  collections: {
+    title: 'Mỗi concept, một câu chuyện',
+    note: 'Năm concept chụp tại studio. Chọn một ảnh để xem trọn\u00A0bộ.',
+  },
+  dresses: {
+    title: 'Váy cưới & áo dài cưới',
+    note: 'Chọn mẫu bạn thích và gửi mã cho See để được tư vấn chi tiết về mẫu váy.',
+  },
+  cta: {
+    title: 'Hẹn một buổi tư vấn cùng See Wedding',
+    body: 'Chia sẻ ý tưởng của hai bạn, See gợi ý concept, váy cưới và lịch chụp phù hợp nhất.',
+  },
+  footer: {
+    body: 'See Wedding Studio — studio ảnh cưới tại Bắc\u00A0Giang. Liên hệ qua điện thoại, Zalo hoặc Facebook để được tư vấn concept, váy cưới và lịch chụp phù hợp.',
+  },
+} as const

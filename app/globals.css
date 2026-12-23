@@ -1,0 +1,332 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* ===== Design tokens — chỉ trắng / đen / xám trung tính (REQUIREMENTS mục 6) =====
+   Style system: Minimalist Monochrome (khung, đã làm mềm) + Exaggerated Minimalism (hero, tiêu đề)
+   + Editorial Grid (bộ sưu tập) + Micro-interactions + Accessible & Ethical (nền tảng). */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #fafafa; /* chỉ 1.04:1 so với trắng → phân khối bằng khoảng cách + đường kẻ */
+  --color-line: #e5e5e5; /* CHỈ cho đường kẻ trang trí — 1.26:1, không dùng làm viền control */
+  --color-field: #737373; /* viền ô input / chip chọn — đạt ≥3:1 trên cả #FFF và #FAFAFA */
+  --color-ink: #0a0a0a; /* 19.8:1 */
+  --color-ink-soft: #525252; /* chữ phụ, đoạn văn — 7.8:1 */
+  --color-ink-mute: #737373; /* 4.7:1 — chỉ caption ngắn, KHÔNG cho đoạn văn dài */
+  --color-on-dark-soft: #a3a3a3; /* chữ phụ trên nền đen — 7.85:1 (không dùng #737373 trên nền đen) */
+
+  /* Bo góc mềm (Monochrome đã làm mềm): control 6px, khung lớn 8px, ảnh 4px */
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-media: 4px;
+
+  /* Nhịp chuyển động: micro 200ms, mặc định 300ms, ảnh/khối lớn 700ms+ */
+  --default-transition-duration: 300ms;
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --header-h: 64px;
+  /* lề ngang của container theo breakpoint */
+  --pad: 20px;
+  --container: 1920px;
+  /* khoảng từ mép màn hình tới mép nội dung — dùng cho khối tràn viền một bên */
+  --gutter: max(var(--pad), calc((100vw - var(--container)) / 2 + var(--pad)));
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --pad: 64px;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --pad: 80px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --pad: 96px;
+  }
+}
+
+/* Không tự chuyển dark mode — giữ nhận diện trắng/đen */
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chặn tràn ngang; dùng clip để không phá position: sticky */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Phải nằm trong @layer base: style ngoài layer sẽ đè mọi utility border-* của Tailwind */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+}
+
+/* Accessible & Ethical: vòng focus 3px rõ ràng cho mọi phần tử tương tác */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.on-dark :where(a, button):focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* Link bỏ qua menu cho người dùng bàn phím */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Chống "rớt 1 chữ" xuống dòng cuối (kết hợp hàm nb() trong lib/text.ts) */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ===== Utilities ===== */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container);
+  padding-inline: var(--pad);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ===== Hero: hiện dần khi tải trang (không phụ thuộc JS để không chậm LCP) ===== */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-reveal-image {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.08);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 1s var(--ease-editorial) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.hero-image {
+  animation: hero-reveal-image 1.4s var(--ease-editorial) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Đường cuộn xuống */
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-line {
+  animation: scroll-line 2.4s var(--ease-editorial) infinite;
+}
+
+/* ===== Hiện dần khi cuộn tới (components/reveal-observer.tsx) ===== */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    transform 1s var(--ease-editorial);
+}
+
+[data-reveal='left'] {
+  transform: translateX(-56px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(56px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(40px);
+}
+
+[data-reveal='grow-x'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal='blur'] {
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 1s ease,
+    transform 1s var(--ease-editorial),
+    filter 1s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Ảnh trong khung: phóng nhẹ rồi "lắng" về đúng cỡ khi hiện */
+[data-reveal] .reveal-zoom {
+  transform: scale(1.14);
+  transition: transform 1.6s var(--ease-editorial);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Popup xem ảnh */
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.35s ease-out;
+}
+
+/* Hộp thoại đặt lịch */
+dialog.booking-dialog::backdrop {
+  background: rgb(10 10 10 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+dialog.booking-dialog[open] {
+  animation: hero-rise 0.45s var(--ease-editorial);
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal] .reveal-zoom {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .hero-rise,
+  .hero-image,
+  .scroll-line,
+  .lightbox-fade,
+  dialog.booking-dialog[open] {
+    animation: none;
+  }
+}
