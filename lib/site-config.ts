@@ -27,15 +27,83 @@ export const site = {
   },
 } as const
 
+/** Ảnh minh hoạ cho thẻ dịch vụ — chỉ ảnh thật của studio đúng với dịch vụ; chưa có → null (thẻ trống trung tính) */
+/** sizes: chỉ cần cho ảnh ngang bị cắt dọc (cần bản rộng hơn thẻ để không mờ) */
+export type ServiceImage = { src: string; alt: string; position?: string; sizes?: string } | null
+
 /** 6 dịch vụ — giữ NGUYÊN VĂN và ĐÚNG THỨ TỰ theo phiếu (REQUIREMENTS mục 5). */
-export const services = [
+export const services: readonly {
+  id: 'studio' | 'ngoai-canh' | 'thue-vay' | 'makeup' | 'ngay-cuoi' | 'gia-dinh'
+  name: string
+  summary: string
+  image: ServiceImage
+}[] = [
   // summary: mô tả trung tính chính dịch vụ đó là gì — không giá, không số liệu, không cam kết
-  { id: 'studio', name: 'Chụp ảnh cưới studio', summary: 'Chụp trong phòng chụp, theo các concept dựng sẵn của\u00A0studio.' },
-  { id: 'ngoai-canh', name: 'Chụp ảnh cưới ngoại cảnh', summary: 'Chụp tại điểm du lịch, cảnh quan hai bạn yêu\u00A0thích.' },
-  { id: 'thue-vay', name: 'Cho thuê váy cưới', summary: 'Thuê riêng váy cưới, áo dài cưới — xem mẫu ở kho váy bên\u00A0dưới.' },
-  { id: 'makeup', name: 'Makeup cô dâu', summary: 'Trang điểm cô dâu cho buổi chụp hoặc ngày\u00A0cưới.' },
-  { id: 'ngay-cuoi', name: 'Ảnh ngày cưới', summary: 'Ghi lại lễ cưới và tiệc cưới trong ngày trọng\u00A0đại.' },
-  { id: 'gia-dinh', name: 'Chụp ảnh gia đình', summary: 'Ảnh kỷ niệm cho cả nhà, từ ông bà đến các\u00A0con.' },
+  {
+    id: 'studio',
+    name: 'Chụp ảnh cưới studio',
+    summary: 'Chụp trong phòng chụp, theo các concept dựng sẵn của\u00A0studio.',
+    image: {
+      src: '/images/bo-suu-tap/studio-nen-toi/studio-nen-toi-04.jpg',
+      alt: 'Cặp đôi chụp ảnh cưới trong studio nền tối, cô dâu cầm bó hoa trắng',
+      position: '50% 30%',
+    },
+  },
+  {
+    id: 'ngoai-canh',
+    name: 'Chụp ảnh cưới ngoại cảnh',
+    summary: 'Chụp tại điểm du lịch, cảnh quan hai bạn yêu\u00A0thích.',
+    // Ảnh ngoại cảnh duy nhất hiện có (dùng chung với hero, cắt dọc quanh cặp đôi)
+    // [CẦN BỔ SUNG: thêm ảnh ngoại cảnh thật để không trùng ảnh hero — câu hỏi Q10]
+    image: {
+      src: '/images/hero/ngoai-canh-doi-co-panorama.jpg',
+      alt: 'Cô dâu chú rể chụp ngoại cảnh trên đồi cỏ, voan cưới bay trong gió',
+      position: '50% 45%',
+      sizes: '1200px',
+    },
+  },
+  {
+    id: 'thue-vay',
+    name: 'Cho thuê váy cưới',
+    summary: 'Thuê riêng váy cưới, áo dài cưới — xem mẫu ở kho váy bên\u00A0dưới.',
+    image: {
+      src: '/images/vay-cuoi/ul221/ul221-02.jpg',
+      alt: 'Cô dâu mặc váy cưới ren trắng khoác choàng, dáng xoè',
+      position: '50% 30%',
+    },
+  },
+  {
+    id: 'makeup',
+    name: 'Makeup cô dâu',
+    summary: 'Trang điểm cô dâu cho buổi chụp hoặc ngày\u00A0cưới.',
+    image: {
+      src: '/images/vay-cuoi/ec022/ec022-04.jpg',
+      alt: 'Cận gương mặt cô dâu đã trang điểm, cài hoa trắng trên tóc',
+      position: '50% 20%',
+    },
+  },
+  {
+    id: 'ngay-cuoi',
+    name: 'Ảnh ngày cưới',
+    summary: 'Ghi lại lễ cưới và tiệc cưới trong ngày trọng\u00A0đại.',
+    // Ảnh người dùng gửi 23/12/2026
+    image: {
+      src: '/images/dich-vu/ngay-cuoi-01.jpg',
+      alt: 'Cô dâu váy cưới trắng cầm hoa lan, chú rể vest đen đứng cạnh bên khung hoa trắng',
+      position: '50% 25%',
+    },
+  },
+  {
+    id: 'gia-dinh',
+    name: 'Chụp ảnh gia đình',
+    summary: 'Ảnh kỷ niệm cho cả nhà, từ ông bà đến các\u00A0con.',
+    // Ảnh người dùng gửi 23/12/2026
+    image: {
+      src: '/images/dich-vu/gia-dinh-01.jpg',
+      alt: 'Ảnh gia đình ba thế hệ tươi cười trên nền studio sáng',
+      position: '50% 30%',
+    },
+  },
 ] as const
 
 export type ServiceId = (typeof services)[number]['id']
@@ -62,7 +130,6 @@ export const navItems = [
  */
 export const homeCopy = {
   hero: {
-    kicker: 'See Wedding Studio · Bắc\u00A0Giang',
     // Hai vế tách dòng ở dấu phẩy — tránh ngắt giữa cụm "lưu giữ"
     title: ['Khoảnh khắc yêu thương,', 'lưu giữ trọn vẹn'],
     // \u00A0 giữ cụm từ ghép (cô dâu, nhẹ nhàng) không bị tách dòng

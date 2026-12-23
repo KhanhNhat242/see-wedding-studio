@@ -14,7 +14,7 @@ type Props = {
   onClose: () => void
 }
 
-type Errors = Partial<Record<'name' | 'phone' | 'services' | 'date', string>>
+type Errors = Partial<Record<'name' | 'phone' | 'services' | 'date' | 'consent', string>>
 
 const PHONE_RE = /^0\d{9}$/
 
@@ -36,6 +36,7 @@ export function BookingDialog({ open, prefill, minDate, onClose }: Props) {
   const [date, setDate] = useState('')
   const [interest, setInterest] = useState(prefill.interest ?? '')
   const [note, setNote] = useState('')
+  const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [done, setDone] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -74,6 +75,7 @@ export function BookingDialog({ open, prefill, minDate, onClose }: Props) {
     if (!PHONE_RE.test(digits)) next.phone = 'Số điện thoại gồm 10 chữ số và bắt đầu bằng số 0.'
     if (picked.length === 0) next.services = 'Vui lòng chọn ít nhất một dịch vụ.'
     if (date && minDate && date < minDate) next.date = 'Vui lòng chọn ngày từ hôm nay trở đi.'
+    if (!consent) next.consent = `Vui lòng đồng ý để ${site.name} liên hệ xác nhận lịch.`
     setErrors(next)
     if (Object.keys(next).length === 0) setDone(true)
   }
@@ -236,6 +238,37 @@ export function BookingDialog({ open, prefill, minDate, onClose }: Props) {
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Ý tưởng, số người, thời gian thuận tiện…"
                 />
+              </div>
+
+              {/* Đồng ý liên hệ (bắt buộc) — cả dòng là vùng bấm ≥ 44px; ô tích: nền đen + dấu tích */}
+              <div>
+                <label htmlFor={`${uid}-consent`} className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+                  <span className="relative mt-px grid size-6 shrink-0 place-items-center">
+                    <input
+                      id={`${uid}-consent`}
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => {
+                        setConsent(e.target.checked)
+                        if (e.target.checked) setErrors((x) => ({ ...x, consent: undefined }))
+                      }}
+                      aria-invalid={!!errors.consent}
+                      aria-describedby={desc('consent')}
+                      className="peer size-6 cursor-pointer appearance-none rounded-control border border-field bg-paper transition-[background-color,border-color] duration-200 checked:border-ink checked:bg-ink hover:border-ink"
+                    />
+                    <Check
+                      aria-hidden
+                      width={16}
+                      height={16}
+                      strokeWidth={2.4}
+                      className="pointer-events-none absolute text-paper opacity-0 transition-opacity duration-200 peer-checked:opacity-100"
+                    />
+                  </span>
+                  <span className="text-base leading-normal text-ink-soft">
+                    Tôi đồng ý để {site.name} liên hệ xác nhận lịch; thông tin được bảo&nbsp;mật. *
+                  </span>
+                </label>
+                {err(`${uid}-consent-err`, errors.consent)}
               </div>
 
               <button type="submit" className={`${btn.primary} mt-2 w-full`}>

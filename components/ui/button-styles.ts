@@ -18,11 +18,17 @@ export const btn = {
   outlineInverse: `${base} h-12 border border-paper text-paper hover:bg-paper hover:text-ink`,
   /** Nút trên header (vẫn ≥ 44px) */
   small: `${base} h-11 px-5 bg-ink text-paper hover:bg-ink-soft`,
+  /** Nút trên header khi header nằm trên ảnh hero */
+  smallInverse: `${base} h-11 px-5 bg-paper text-ink hover:bg-line`,
 }
 
 /** Liên kết chữ có gạch chân mảnh */
 export const textLink =
   'group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-ink underline decoration-ink/30 underline-offset-[6px] transition-[text-decoration-color] duration-200 hover:decoration-ink'
+
+/** Liên kết chữ trên nền đen */
+export const textLinkInverse =
+  'group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-paper underline decoration-paper/40 underline-offset-[6px] transition-[text-decoration-color] duration-200 hover:decoration-paper'
 
 /** Ô nhập liệu form — viền #737373 (đạt 3:1), KHÔNG dùng #E5E5E5 */
 export const field =

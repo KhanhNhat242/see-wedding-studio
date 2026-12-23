@@ -18,7 +18,8 @@ const imgs = (code: string, count: number) =>
   )
 
 export const dresses: Dress[] = [
-  { code: 'JJ020', name: 'Áo dài trắng thêu sen', type: 'Áo dài cưới', images: imgs('JJ020', 4) },
+  // Ảnh 01 là ảnh cận hoạ tiết (không thấy mặt) → đưa xuống cuối, ảnh 02 toàn thân làm bìa
+  { code: 'JJ020', name: 'Áo dài trắng thêu sen', type: 'Áo dài cưới', images: [...imgs('JJ020', 4).slice(1), imgs('JJ020', 4)[0]] },
   { code: 'EC022', name: 'Áo dài voan hồng phấn', type: 'Áo dài cưới', images: imgs('EC022', 6) },
   { code: 'EC021', name: 'Áo dài voan xanh ngọc', type: 'Áo dài cưới', images: imgs('EC021', 5) },
   { code: 'UL221', name: 'Váy ren khoác choàng', type: 'Váy cưới', images: imgs('UL221', 4) },

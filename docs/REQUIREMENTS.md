@@ -115,14 +115,14 @@ Giá dịch vụ: ⚠️ **không có** → hiển thị "Liên hệ để nhậ
 |---|---|---|---|
 | Chính | **Minimalist Monochrome** | Khung toàn site, form đặt lịch, kho váy | Đã **làm mềm**: bo góc 6px cho nút/ô nhập (`--radius-control`), 8px cho khung/thẻ (`--radius-panel`), 4px cho ảnh (`--radius-media`); transition 200–300ms; **không đổ bóng** |
 | Chính (giới hạn) | **Exaggerated Minimalism** | CHỈ Hero và tiêu đề section | Serif nét mảnh (Cormorant 300), cỡ lớn, `letter-spacing ≥ 0` để dấu tiếng Việt không chồng. **Cấm** dùng cho form, catalog |
-| Theo trang | **Editorial Grid / Magazine** | CHỈ Bộ sưu tập concept (FR-02) | Lưới so le, figure/figcaption, pull quote. **Cấm** cho kho váy (FR-03) → kho váy dùng lưới đều |
+| Theo trang | **Editorial Grid / Magazine** | CHỈ Bộ sưu tập concept (FR-02) | Thanh tab theo concept + cụm ảnh dạng cột so le (desktop 4 cột, mobile 2 cột; cột giữa 2 ảnh, mỗi cột lệch độ cao — theo ảnh mẫu 23/12/2026) |
 | Bổ trợ | **Hero-Centric** | CHỈ màn hình đầu | Ảnh lớn + 1 câu + nút Đặt lịch; **không** glow/pulse/hiệu ứng lặp |
 | Bổ trợ | **Micro-interactions** | Bộ lọc concept, lightbox, điền sẵn dịch vụ/mã váy, chip dịch vụ, chặn ngày quá khứ, trạng thái thành công, nút nổi | Chip đang chọn phải có **dấu tích + chữ đậm**, không chỉ đổi màu; nhấn → co 0.97–0.98 |
 | Nền tảng | **Accessible & Ethical** | Toàn site | Label cho mọi ô, lỗi ngay dưới ô (`aria-describedby`), focus ring 3px, touch target ≥ 44px, chữ nội dung ≥ 16px, skip link, reduced motion |
 
 **Tránh:** Soft UI Evolution (palette pastel), Swiss Modernism/Minimalism & Swiss, Dark Mode OLED, Vintage Analog (grain/sepia), Parallax Storytelling (kém trên mobile), Social Proof-Focused (không có testimonial thật), Bento cho khối dịch vụ.
 
-**Khối 6 dịch vụ:** lưới đều 3 cột × 2 hàng (desktop), 2 cột (tablet), 1 cột (mobile); 6 ô cùng kích thước, chia bằng đường kẻ mảnh (không thẻ bo góc), đúng thứ tự mục 5; mỗi ô gồm tên, một câu mô tả trung tính (không giá/số liệu) và liên kết "Đặt lịch" riêng tự chọn sẵn dịch vụ đó. Câu "Liên hệ để nhận báo giá" nói một lần ở mô tả khối.
+**Khối 6 dịch vụ:** carousel xếp tầng (coverflow) theo ảnh mẫu người dùng gửi 23/12/2026 — thẻ giữa lớn, hai bên nhỏ dần; đúng thứ tự mục 5; **gắn với thanh cuộn**: section được ghim, cuộn trong section chuyển lần lượt dịch vụ 1 → 6 rồi mới cuộn tiếp trang; mũi tên, chấm, vuốt, phím ←/→ cũng cuộn tới đúng vị trí; không tự chạy theo thời gian. Bên dưới là tên + một câu mô tả trung tính (không giá/số liệu) + liên kết "Đặt lịch" tự chọn sẵn dịch vụ đang xem. Ảnh thẻ chỉ dùng ảnh thật đúng dịch vụ (`services[].image` trong `lib/site-config.ts`); dịch vụ nào chưa có ảnh → thẻ chữ nền đen "Ảnh mẫu đang cập nhật". Câu "Liên hệ để nhận báo giá" nói một lần ở mô tả khối.
 
 ### 6.2 Quy tắc tương phản thang xám
 
@@ -172,6 +172,7 @@ Phiếu liệt kê đúng 5 hạng mục. Mỗi hạng mục có mã yêu cầu 
 | Ngày dự kiến | Không | Không cho chọn ngày trong quá khứ |
 | Mẫu váy / concept quan tâm | Không | Tự điền khi đi từ FR-02/FR-03 |
 | Ghi chú | Không | |
+| Đồng ý liên hệ | Có | Ô tích: "Tôi đồng ý để See Wedding Studio liên hệ xác nhận lịch; thông tin được bảo mật." — chưa tích thì không gửi được |
 
 - Bản demo: **chưa có backend** (phiếu không yêu cầu). Gửi form → kiểm tra hợp lệ → hiển thị thông báo thành công **kèm nút Zalo/Gọi** để khách liên hệ ngay. Không giả vờ đã lưu dữ liệu ở đâu đó.
 - Kết nối gửi thật (email/Google Sheet/Zalo OA…) chỉ làm khi có yêu cầu bổ sung.
@@ -208,10 +209,11 @@ Giỏ hàng, thanh toán, đăng nhập/tài khoản, trang quản trị, blog, 
 | Q7 | Form đặt lịch gửi về đâu (Zalo, email, Google Sheet)? | FR-04 bản thật |
 | Q8 | Tên/mã từng mẫu váy, phân loại concept trong thư mục ảnh? | FR-02, FR-03 |
 | Q9 | Lưu ý / điều cần tránh? | Toàn site |
-| Q10 | Có ảnh **ngoại cảnh** thật không? Kho ảnh hiện chỉ có ảnh studio | Dịch vụ "Chụp ảnh cưới ngoại cảnh", FR-02 |
+| Q10 | Có thêm ảnh **ngoại cảnh** thật không? Hiện mới có 1 ảnh (đồi cỏ, watermark "AOCUOI SEE" — dùng cho hero); bộ sưu tập vẫn chỉ có ảnh studio | Dịch vụ "Chụp ảnh cưới ngoại cảnh", FR-02 |
 | Q11 | Tên chính thức của các concept và mẫu váy (hiện đặt tên theo nội dung ảnh)? | FR-02, FR-03 |
 | Q12 | Mẫu ZZ108 có watermark "Ngọc Hà Bridal" — có ảnh sạch không? (đang tạm ẩn) | FR-03 |
 | Q13 | Domain chính thức để khai báo `metadataBase` cho ảnh chia sẻ Facebook/Zalo? | FR-07 |
+| Q14 | ~~Có ảnh ngày cưới và ảnh gia đình thật không?~~ — Đã có: người dùng gửi 23/12/2026 (`public/images/dich-vu/`). Cần sale xác nhận ảnh gia đình là ảnh của studio | Khối dịch vụ (FR-01) |
 
 Tài nguyên cần tải: logo + ảnh từ 2 thư mục Drive ở mục 2 → đặt vào `public/images/` (xem quy tắc trong `AGENTS.md`).
 
@@ -221,5 +223,17 @@ Tài nguyên cần tải: logo + ảnh từ 2 thư mục Drive ở mục 2 → �
 |---|---|---|---|
 | 23/12/2026 | Khởi tạo tài liệu từ Phiếu DEV 119 | Phiếu sale (Xuân Triết, giao 18/12/2026) | Tất cả |
 | 23/12/2026 | Chốt hệ style (mục 6.1) và quy tắc tương phản thang xám (mục 6.2): tách viền ô nhập `#737373` khỏi đường kẻ `#E5E5E5`, chữ phụ trên nền đen `#A3A3A3`, khối dịch vụ dùng lưới đều thay Bento; favicon dùng chữ "See" + vương miện trên nền trắng | Người dùng (phân tích style theo styles.csv) | NFR-03, FR-01 → FR-06 |
+| 23/12/2026 | Hero làm lại theo mẫu thiệp cưới: dùng ảnh ngoại cảnh thật của studio (`public/images/hero/ngoai-canh-doi-co-panorama.jpg`, người dùng gửi — bản panorama thay ảnh đầu cùng ngày); mép dưới ảnh cắt theo hoạ tiết hoa lá (`public/images/hero/hoa-van-mask.svg`, dev tự vẽ, chỉ dùng làm mask); tiêu đề căn giữa + dòng thông tin có vạch ngăn + khung viền mảnh | Người dùng (ảnh mẫu thiệp) | FR-01 |
 | 23/12/2026 | Rà soát "AI slop" toàn trang: bỏ nhãn đánh số section và số thứ tự trang trí, bỏ chữ in hoa giãn ở nút/menu, bỏ pull quote không nguồn, ảnh chồng mép, chữ nghiêng nhấn và chỉ báo cuộn ở hero; khối dịch vụ đổi sang lưới đường kẻ + câu mô tả trung tính từng dịch vụ; mỗi ảnh chỉ dùng ở một section. Quy tắc ghi tại AGENTS.md mục 3 | Người dùng (/ui-taste) | FR-01, FR-02, FR-03 |
 | 23/12/2026 | Trang chủ làm dạng **landing page một trang** theo brief thiết kế "Editorial Minimalism": menu điều hướng bằng anchor (`#bo-suu-tap`, `#kho-vay-cuoi`, `#dat-lich`, `#lien-he`); Bộ sưu tập & Kho váy hiển thị trích đoạn + lightbox; **form đặt lịch mở dạng popup** trên trang chủ (điền sẵn dịch vụ / mã váy). Các route `/bo-suu-tap`, `/kho-vay-cuoi`, `/dat-lich`, `/lien-he` để giai đoạn sau — khi làm thì đổi `navItems` trong `lib/site-config.ts` | Người dùng (dev phụ trách) | FR-01 → FR-06 |
+| 23/12/2026 | Khối Giới thiệu làm lại theo ảnh mẫu (bố cục sổ ảnh): nền đen, tiêu đề + đoạn văn + ảnh nhỏ bên trái, ảnh dọc lớn và ảnh ngang nghiêng chồng mép bên phải, ghi chú viết tay (font Dancing Script, subset vietnamese) là tên concept thật. Không đặt câu trích dẫn như mẫu vì chưa có lời khách thật — thay bằng liên kết "Xem các dịch vụ" | Người dùng (ảnh mẫu) | FR-01 |
+| 23/12/2026 | Hiệu ứng: 3 ảnh khối Giới thiệu nổi bồng bềnh như trên mặt nước (lặp liên tục, lệch nhịp từng ảnh); ảnh hero dịch nhẹ ngược hướng con trỏ chuột, khung mask hoa lá + viền đứng yên. Tắt khi giảm chuyển động; hiệu ứng con trỏ không chạy trên màn hình cảm ứng | Người dùng | FR-01 |
+| 23/12/2026 | Khối Dịch vụ đổi từ lưới đường kẻ sang carousel xếp tầng (coverflow) theo ảnh mẫu; thêm ảnh minh hoạ thật cho 4 dịch vụ (studio, ngoại cảnh — dùng chung ảnh hero vì chưa có ảnh ngoại cảnh khác, thuê váy, makeup); ngày cưới và gia đình chưa có ảnh → thẻ chữ, thêm câu hỏi Q14 | Người dùng (ảnh mẫu) | FR-01 |
+| 23/12/2026 | Khối Kho váy làm lại theo ảnh mẫu (sổ ảnh): tiêu đề căn giữa, dải 5 ảnh in viền trắng chồng mép nghiêng khác nhau, ghi chú viết tay (tên mẫu + mã) kèm liên kết "Hỏi thuê" từng mẫu; < 1024px trượt ngang | Người dùng (ảnh mẫu) | FR-03 |
+| 23/12/2026 | Khối Bộ sưu tập làm lại: thanh tab 5 concept + cụm ảnh ghép khít theo ảnh mẫu (lưới 8×6 desktop, 4×6 mobile); trường `cover` thay bằng `mosaic` (bỏ ảnh đã dùng ở section khác); nút "Xem trọn bộ N ảnh" mở lightbox có bộ lọc | Người dùng (ảnh mẫu) | FR-02 |
+| 23/12/2026 | Khối Dịch vụ: thêm ảnh minh hoạ thẻ 5 (Ảnh ngày cưới) và 6 (Chụp ảnh gia đình) do người dùng gửi (`public/images/dich-vu/`); carousel gắn với thanh cuộn (ghim section, cuộn để chuyển dịch vụ), chuyển từ vòng tròn sang thẳng hàng 1 → 6 | Người dùng | FR-01 |
+| 23/12/2026 | Khối Dịch vụ: thẻ carousel lớn hơn (giãn rộng trên desktop, hiện 3 thẻ mỗi bên) và bo góc lớn theo ảnh mẫu — thêm token `--radius-card` 24px / `--radius-card-inner` 18px, chỉ dùng cho thẻ carousel dịch vụ (ngoại lệ của bo góc 8px ở mục 6.1) | Người dùng (ảnh mẫu) | FR-01 |
+| 23/12/2026 | Khối Bộ sưu tập: cụm ảnh đổi từ lưới ghép khít 8×6 sang các cột so le theo ảnh mẫu (desktop 4 cột: 1–2–2–1 ảnh, mobile 2 cột; tối đa 6 ảnh, bố cục riêng cho concept 3–5 ảnh) | Người dùng (ảnh mẫu) | FR-02 |
+| 23/12/2026 | Form đặt lịch: thêm ô tích bắt buộc đồng ý để studio liên hệ xác nhận lịch (theo ảnh mẫu, thay tên doanh nghiệp trong mẫu bằng See Wedding Studio) | Người dùng (ảnh mẫu) | FR-04 |
+| 23/12/2026 | Hero: tiêu đề "Khoảnh khắc yêu thương, lưu giữ trọn vẹn" hiện từng từ từ mờ → rõ, trượt từ trên xuống (theo hiệu ứng BlurText của React Bits; tự viết bằng CSS, không cài thư viện `motion`). Ngoại lệ quy tắc "không stagger từng dòng chữ", chỉ cho tiêu đề hero | Người dùng | FR-01 |
+| 23/12/2026 | Hero: đoạn giới thiệu có vệt sáng lướt lặp liên tục 2s (theo ShinyText của React Bits, tự viết bằng CSS). Đổi màu so với mẫu (#b5b5b5/#ffffff không đọc được trên nền trắng) → chữ `ink-soft`, vệt `ink`. Ngoại lệ quy tắc "không hiệu ứng lặp vô hạn", chỉ cho đoạn này; tắt khi giảm chuyển động | Người dùng | FR-01 |

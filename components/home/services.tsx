@@ -1,49 +1,28 @@
-import { homeCopy, services } from '@/lib/site-config'
+import { homeCopy } from '@/lib/site-config'
 import { nb } from '@/lib/text'
-import { SectionHeading } from '@/components/ui/section-heading'
-import { textLink } from '@/components/ui/button-styles'
-import { ArrowRight } from '@/components/ui/icons'
-import { BookingButton } from '@/components/booking/booking-button'
+import { ServicesCarousel } from './services-carousel'
 
 /**
- * Section 4 — 6 dịch vụ NGANG HÀNG (REQUIREMENTS mục 4, 6.1):
- * lưới đều 3 cột × 2 hàng (desktop), 2 cột (tablet), 1 cột (mobile), đúng thứ tự mục 5.
- * Chia ô bằng đường kẻ mảnh (gap-px trên nền `line`) thay cho thẻ bo góc — gọn, không lặp khung.
- * Câu "liên hệ để nhận báo giá" nói MỘT lần ở phần mô tả, không lặp trong từng ô.
- * Mỗi ô có liên kết "Đặt lịch" riêng → mở form với đúng dịch vụ đó được chọn sẵn.
+ * Section 4 — 6 dịch vụ NGANG HÀNG (REQUIREMENTS mục 4, 6.1): carousel xếp tầng theo ảnh mẫu,
+ * gắn với thanh cuộn — section được ghim, cuộn trong section sẽ chuyển lần lượt 6 dịch vụ (đúng thứ tự mục 5).
+ * Câu "liên hệ để nhận báo giá" nói MỘT lần ở phần mô tả khối.
  */
 export function Services() {
   const { services: copy } = homeCopy
   return (
-    <section id="dich-vu" aria-labelledby="services-title" className="border-t border-line bg-paper py-16 md:py-24">
-      <div className="container-page">
-        <SectionHeading id="services-title" title={copy.title} note={copy.note} />
-
-        <ul
-          data-reveal="up"
-          className="grid gap-px border-y border-line bg-line md:grid-cols-2 lg:grid-cols-3"
-        >
-          {services.map((s) => (
-            <li
-              key={s.id}
-              className="flex flex-col bg-paper py-6 md:p-8 md:max-lg:odd:pl-0 lg:py-10 lg:[&:nth-child(3n+1)]:pl-0 xl:px-10"
+    <section id="dich-vu" aria-labelledby="services-title" className="border-t border-line bg-paper">
+      <ServicesCarousel
+        heading={
+          <div className="container-page text-center">
+            <h2
+              id="services-title"
+              className="mx-auto max-w-[900px] font-serif text-[clamp(2rem,min(1.3rem+2.6vw,7vh),4.25rem)] leading-[1.04] font-light tracking-normal text-ink"
             >
-              <h3 className="font-serif text-[28px] leading-[1.12] font-normal text-ink md:text-[clamp(1.75rem,1.2rem+1vw,2.25rem)]">
-                {nb(s.name)}
-              </h3>
-              <p className="mt-3 max-w-[360px] text-base leading-[1.65] text-ink-soft">{s.summary}</p>
-              <BookingButton
-                prefill={{ services: [s.id] }}
-                aria-label={`Đặt lịch: ${s.name}`}
-                className={`${textLink} mt-4 self-start md:mt-auto md:pt-6`}
-              >
-                Đặt lịch
-                <ArrowRight width={16} height={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-              </BookingButton>
-            </li>
-          ))}
-        </ul>
-      </div>
+              {nb(copy.title)}
+            </h2>
+          </div>
+        }
+      />
     </section>
   )
 }

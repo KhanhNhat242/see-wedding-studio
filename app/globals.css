@@ -19,12 +19,16 @@
   --radius-control: 6px;
   --radius-panel: 8px;
   --radius-media: 4px;
+  /* Thẻ carousel dịch vụ (theo ảnh mẫu 23/12/2026): bo lớn; lõi ảnh = card − khung 6px */
+  --radius-card: 24px;
+  --radius-card-inner: 18px;
 
   /* Nhịp chuyển động: micro 200ms, mặc định 300ms, ảnh/khối lớn 700ms+ */
   --default-transition-duration: 300ms;
 
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
   --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-hand: var(--font-dancing), cursive;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -190,36 +194,159 @@ blockquote {
   animation-delay: var(--d, 0ms);
 }
 
+/* Tiêu đề hero hiện từng từ: mờ → rõ, trượt từ trên xuống (components/ui/blur-text.tsx) —
+   2 bước như BlurText của React Bits: blur 10 → 5 → 0, lệch -50px → 5px → 0 */
+@keyframes blur-word {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-50px);
+  }
+
+  50% {
+    opacity: 0.5;
+    filter: blur(5px);
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.blur-word {
+  display: inline-block;
+  animation: blur-word 0.7s ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Đoạn giới thiệu hero: vệt sáng lướt chéo qua chữ, lặp mỗi 2s (theo ShinyText của React Bits:
+   speed 2, shineWidth 40, softness 0.8). Trên nền trắng "sáng" = ĐẬM hơn: chữ ink-soft, vệt ink
+   → tương phản luôn ≥ 7.8:1. Mép vệt mờ dần (softness) nhờ dải chuyển màu rộng. */
+@keyframes shiny-text {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.shiny-text {
+  color: transparent;
+  background: linear-gradient(
+    120deg,
+    var(--color-ink-soft) 30%,
+    var(--color-ink) 50%,
+    var(--color-ink-soft) 70%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shiny-text 2s linear infinite;
+}
+
 .hero-image {
   animation: hero-reveal-image 1.4s var(--ease-editorial) both;
   animation-delay: var(--d, 0ms);
 }
 
-/* Đường cuộn xuống */
-@keyframes scroll-line {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
+/* Ảnh hero dịch theo con trỏ (components/home/hero-parallax.tsx) — phóng 1.06 để mép ảnh không lộ
+   trong khung; transition dài cho chuyển động mềm, không giật theo từng pixel */
+.hero-parallax {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px), 0) scale(1.06);
+  transition: transform 1.1s var(--ease-editorial);
+  will-change: transform;
+}
 
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
+/* Cụm ảnh bộ sưu tập hiện dần khi đổi tab concept (components/home/collections.tsx) */
+@keyframes mosaic-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
   }
 }
 
-.scroll-line {
-  animation: scroll-line 2.4s var(--ease-editorial) infinite;
+.mosaic-in {
+  animation: mosaic-in 400ms var(--ease-editorial) both;
+}
+
+/* Carousel dịch vụ xếp tầng (components/home/services-carousel.tsx) */
+.coverflow-card {
+  transition:
+    transform 500ms var(--ease-editorial),
+    opacity 300ms ease-out;
+}
+.coverflow-media {
+  transition: filter 300ms ease-out;
+}
+
+/* Header: nền trắng trượt xuống khi cuộn qua hết hero (components/layout/site-header.tsx) */
+@keyframes header-solid-in {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.header-solid-bg.is-in {
+  animation: header-solid-in 300ms var(--ease-editorial) both;
+}
+
+/*
+ * Ảnh khối Giới thiệu nổi bồng bềnh như trên mặt nước: nhấp nhô + lắc nhẹ + trôi ngang rất ít.
+ * Dùng `transform` nên không đè `rotate`/`translate` của Tailwind (độ nghiêng gốc giữ nguyên).
+ * Mỗi ảnh đặt --float-dur / --float-delay khác nhau để không chuyển động đồng bộ.
+ * Ngoại lệ có chủ đích cho quy tắc "không hiệu ứng lặp vô hạn" (người dùng yêu cầu) — tắt khi reduced motion.
+ */
+@keyframes float-water {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  22% {
+    transform: translate3d(1.5px, -7px, 0) rotate(0.7deg);
+  }
+  48% {
+    transform: translate3d(-1px, -2px, 0) rotate(-0.5deg);
+  }
+  74% {
+    transform: translate3d(-2px, -9px, 0) rotate(0.4deg);
+  }
+}
+
+.float-water {
+  animation: float-water var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+/*
+ * Mép dưới ảnh hero cắt theo hoạ tiết hoa lá (public/images/hero/hoa-van-mask.svg) — ảnh "lộ" qua
+ * hình hoa lá giống mẫu thiệp. Lớp 1: phần ảnh đặc phía trên; lớp 2: dải hoa văn căn giữa đáy.
+ * --orn-e: vị trí mép thẳng trong SVG (60/300 = 20% chiều cao hoạ tiết).
+ */
+.hero-photo-mask {
+  --orn-w: min(100vw, max(50vw, 600px), 1100px);
+  --orn-h: calc(var(--orn-w) * 0.25);
+  --orn-e: calc(var(--orn-h) * 0.2);
+  -webkit-mask-image: linear-gradient(#000, #000), url('/images/hero/hoa-van-mask.svg');
+  mask-image: linear-gradient(#000, #000), url('/images/hero/hoa-van-mask.svg');
+  -webkit-mask-size:
+    100% calc(100% - var(--orn-h) + var(--orn-e)),
+    var(--orn-w) var(--orn-h);
+  mask-size:
+    100% calc(100% - var(--orn-h) + var(--orn-e)),
+    var(--orn-w) var(--orn-h);
+  -webkit-mask-position: top, center bottom;
+  mask-position: top, center bottom;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 /* ===== Hiện dần khi cuộn tới (components/reveal-observer.tsx) ===== */
@@ -324,9 +451,23 @@ dialog.booking-dialog[open] {
 
   .hero-rise,
   .hero-image,
-  .scroll-line,
+  .blur-word,
+  .shiny-text,
+  .header-solid-bg.is-in,
+  .float-water,
+  .mosaic-in,
   .lightbox-fade,
   dialog.booking-dialog[open] {
     animation: none;
+  }
+
+  .hero-parallax {
+    transform: none;
+    transition: none;
+  }
+
+  .coverflow-card,
+  .coverflow-media {
+    transition: none;
   }
 }

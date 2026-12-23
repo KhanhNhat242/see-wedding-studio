@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Be_Vietnam_Pro, Cormorant_Garamond } from 'next/font/google'
+import { Be_Vietnam_Pro, Cormorant_Garamond, Dancing_Script } from 'next/font/google'
 import './globals.css'
 import { AntdRegistry } from '@ant-design/nextjs-registry'
 import { Suspense } from 'react'
@@ -17,6 +17,14 @@ const sans = Be_Vietnam_Pro({
   variable: '--font-be-vietnam',
   subsets: ['latin', 'vietnamese'],
   weight: ['300', '400', '500', '600'],
+  display: 'swap',
+})
+
+// Chữ viết tay — chỉ cho ghi chú ảnh ở khối giới thiệu
+const hand = Dancing_Script({
+  variable: '--font-dancing',
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500'],
   display: 'swap',
 })
 
@@ -39,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="vi" className={`${serif.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="vi" className={`${serif.variable} ${sans.variable} ${hand.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Suspense fallback={null}>
           <AntdRegistry>{children}</AntdRegistry>

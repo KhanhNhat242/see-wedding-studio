@@ -1,73 +1,95 @@
-import Image from 'next/image'
-import { homeCopy } from '@/lib/site-config'
-import { nb } from '@/lib/text'
-import { btn } from '@/components/ui/button-styles'
-import { BookingButton } from '@/components/booking/booking-button'
+import Image from "next/image";
+import { homeCopy, site } from "@/lib/site-config";
+import { nb } from "@/lib/text";
+import { btn } from "@/components/ui/button-styles";
+import { BookingButton } from "@/components/booking/booking-button";
+import { BlurText, wordCount } from "@/components/ui/blur-text";
+import { HeroParallax } from "./hero-parallax";
 
-const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-const MAIN = '/images/hero/ao-dai-sen-01.jpg'
+// Ảnh ngoại cảnh thật của studio (khách gửi 23/12/2026)
+const MAIN = "/images/hero/ngoai-canh-doi-co-panorama.jpg";
 
 /**
- * Section 2 — Hero (Hero-Centric): vừa đúng 1 màn hình (100svh trừ header).
- * Một ảnh lớn + một câu + hai hành động. Cố ý không dùng ảnh phụ chồng mép,
- * chữ nghiêng nhấn, nhãn đánh số hay chỉ báo "cuộn xuống" — để ảnh của khách tự nói.
+ * Section 2 — Hero (Hero-Centric), bố cục theo mẫu thiệp cưới:
+ * dải ảnh tràn ngang phía trên, mép dưới cắt theo hoạ tiết hoa lá (ảnh lộ qua hình hoa lá, xem
+ * .hero-photo-mask trong globals.css) → tiêu đề serif căn giữa → dòng thông tin có vạch ngăn
+ * (tên | tỉnh | SĐT) → đoạn ngắn → 2 hành động. Khung đường kẻ mảnh lồng bên trong.
+ * Vừa đúng 1 màn hình: cao 100svh (trong khoảng 680–960px — màn hình lớn không kéo hero cao mãi),
+ * kéo lên dưới header trong suốt; menu nằm trong khung viền như mẫu.
  */
 export function Hero() {
-  const { hero } = homeCopy
+  const { hero } = homeCopy;
   return (
     <section
       id="trang-chu"
       aria-labelledby="hero-title"
-      className="relative flex h-[calc(100svh-var(--header-h))] min-h-[560px] flex-col bg-paper lg:grid lg:min-h-[600px] lg:grid-cols-[calc(var(--gutter)+clamp(440px,37vw,800px))_minmax(0,1fr)]"
+      className="relative -mt-(--header-h) flex h-svh min-h-[680px] max-h-[960px] flex-col overflow-hidden bg-paper"
     >
-      {/* ẢNH — mobile ở trên (co giãn lấp đầy), desktop cột phải tràn sát mép */}
-      <figure className="relative m-0 min-h-[200px] flex-1 overflow-hidden lg:order-2 lg:h-full">
+      {/* DẢI ẢNH — luồn dưới header trong suốt (hero kéo lên bằng -mt header); co giãn lấp phần còn lại;
+          phần đáy là hoạ tiết hoa lá */}
+      <div className="hero-photo-mask relative min-h-[40%] flex-1">
         <div className="hero-image absolute inset-0" style={d(150)}>
-          <Image
-            src={MAIN}
-            alt="Cặp đôi mặc áo dài cưới xanh nhạt bên hoa sen trắng"
-            fill
-            preload
-            sizes="(min-width: 1024px) 62vw, 100vw"
-            className="object-cover object-[50%_22%] lg:object-[50%_30%]"
-          />
+          <HeroParallax>
+            <Image
+              src={MAIN}
+              alt="Cô dâu chú rể chụp ảnh cưới ngoại cảnh trên đồi cỏ, voan cưới bay trong gió"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover object-[53%_50%] md:object-[52%_55%] lg:object-[50%_58%]"
+            />
+          </HeroParallax>
         </div>
-        <figcaption
-          className="hero-rise absolute right-0 bottom-0 bg-paper px-4 py-2.5 text-sm text-ink-soft md:px-5 md:py-3"
-          style={d(900)}
-        >
-          Concept <span className="text-ink">Áo dài &amp; hoa sen</span>
-        </figcaption>
-      </figure>
+        {/* Mốc mép thẳng của ảnh (phía trên hoạ tiết) — header dùng để đổi tông chữ trắng ↔ đen */}
+        <span
+          aria-hidden
+          data-hero-edge
+          className="absolute inset-x-0 bottom-[calc(var(--orn-h)-var(--orn-e))] h-px"
+        />
+      </div>
 
-      {/* CHỮ */}
-      <div className="relative flex flex-col justify-center px-(--pad) pt-6 pb-7 lg:order-1 lg:h-full lg:py-[clamp(2rem,7vh,5.5rem)] lg:pr-[clamp(2.5rem,5vw,6rem)] lg:pl-(--gutter)">
-        <p className="hero-rise text-sm text-ink-soft lg:text-base" style={d(100)}>
-          {hero.kicker}
-        </p>
+      {/* NỘI DUNG — căn giữa, ngay dưới hoạ tiết */}
+      <div className="relative flex shrink-0 flex-col items-center px-(--pad) pb-[clamp(2rem,6vh,4.5rem)] text-center">
         <h1
           id="hero-title"
-          className="hero-rise mt-3 font-serif text-[clamp(2.5rem,9.4vw,3.75rem)] leading-[1.06] font-light tracking-normal text-ink lg:mt-6 lg:text-[clamp(3.5rem,5vw,7rem)] lg:leading-[1.04]"
-          style={d(200)}
+          className="mt-2 font-serif text-[clamp(2.25rem,min(5.2vw,8.6vh),6rem)] leading-[1.04] font-light tracking-normal text-ink lg:mt-3 lg:text-[clamp(2.75rem,min(4vw,7vh),5rem)]"
         >
-          {nb(hero.title[0])}
-          <br />
-          {nb(hero.title[1])}
+          {/* Hiện từng từ mờ → rõ (ngoại lệ stagger chỉ cho tiêu đề hero — AGENTS.md mục 3) */}
+          <BlurText text={nb(hero.title[0])} />
+          {/* desktop: một dòng như tên trên thiệp; nhỏ hơn: tách ở dấu phẩy */}
+          <br className="lg:hidden" />
+          <span className="hidden lg:inline"> </span>
+          <BlurText text={nb(hero.title[1])} startIndex={wordCount(hero.title[0])} />
         </h1>
+
         <p
-          className="hero-rise mt-4 max-w-[540px] text-base leading-[1.7] text-ink-soft lg:mt-7 lg:text-lg"
-          style={d(350)}
+          className="hero-rise mt-2 max-w-[520px] text-base leading-[1.7] text-ink-soft lg:mt-3"
+          style={d(1000)}
         >
-          {nb(hero.lead)}
+          {/* Vệt sáng lướt lặp liên tục (ngoại lệ được duyệt — AGENTS.md mục 3) */}
+          <span className="shiny-text">{nb(hero.lead)}</span>
         </p>
-        <div className="hero-rise mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap lg:mt-10" style={d(500)}>
-          <BookingButton className={`${btn.primary} px-3 sm:px-7`}>Đặt lịch tư vấn</BookingButton>
+
+        <div
+          className="hero-rise mt-6 grid w-full max-w-[360px] grid-cols-2 gap-3 sm:flex sm:w-auto sm:max-w-none lg:mt-8"
+          style={d(1150)}
+        >
+          <BookingButton className={`${btn.primary} px-3 sm:px-7`}>
+            Đặt lịch tư vấn
+          </BookingButton>
           <a href="#bo-suu-tap" className={`${btn.outline} px-3 sm:px-7`}>
             Xem bộ sưu tập
           </a>
         </div>
       </div>
+
+      {/* Khung đường kẻ mảnh lồng bên trong, như viền thiệp */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-2 rounded-panel border border-line md:inset-2.5 lg:inset-3"
+      />
     </section>
-  )
+  );
 }

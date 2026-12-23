@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, Check, Close } from './icons'
+import { useScrollLock } from './use-scroll-lock'
 
 export type LightboxPhoto = { src: string; alt: string }
 
@@ -24,15 +25,13 @@ export function Lightbox({ title, photos, index, onIndex, onClose, filters, acti
   const touchX = useRef<number | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const count = photos.length
+  useScrollLock(true)
   const go = useCallback((step: number) => onIndex((index + step + count) % count), [index, count, onIndex])
 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null
     closeRef.current?.focus()
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = prevOverflow
       prevFocus?.focus()
     }
   }, [])

@@ -38,19 +38,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Theo **hệ style ở mục 6.1** và **quy tắc tương phản ở mục 6.2** của `docs/REQUIREMENTS.md`. Tóm tắt bắt buộc:
   - Viền ô nhập / chip form: token `field` (#737373). Token `line` (#E5E5E5) **chỉ** cho đường kẻ trang trí.
   - `ink-mute` (#737373) chỉ cho caption ngắn; đoạn văn dùng `ink-soft`. Chữ phụ trên nền đen dùng `on-dark-soft` (#A3A3A3).
-  - Bo góc qua token: `rounded-control` (6px, nút/ô nhập), `rounded-panel` (8px, thẻ/hộp thoại), `rounded-media` (4px, ảnh). Không đổ bóng (`shadow-*`).
+  - Bo góc qua token: `rounded-control` (6px, nút/ô nhập), `rounded-panel` (8px, thẻ/hộp thoại), `rounded-media` (4px, ảnh); riêng thẻ carousel dịch vụ dùng `rounded-card` (24px) / `rounded-card-inner` (18px) theo ảnh mẫu. Không đổ bóng (`shadow-*`).
   - Kiểu nút/ô nhập lấy từ `components/ui/button-styles.ts` (`btn.*`, `field`) — không tự viết lại.
   - Exaggerated Minimalism (serif mảnh cỡ lớn) chỉ cho Hero + tiêu đề; letter-spacing tiêu đề ≥ 0.
   - Chip/toggle đang chọn: dấu tích + chữ đậm, không chỉ đổi màu. Touch target ≥ 44px, chữ nội dung ≥ 16px, ô nhập 16px.
-  - Không hiệu ứng lặp vô hạn (glow/pulse); transition 200–300ms.
+  - Không hiệu ứng lặp vô hạn (glow/pulse); transition 200–300ms. Ngoại lệ người dùng yêu cầu: 3 ảnh khối Giới thiệu nổi bồng bềnh (`.float-water`, biên độ ≤ 9px) và ảnh hero dịch nhẹ theo con trỏ (`.hero-parallax`, chỉ chuột/trackpad) — cả hai tắt khi `prefers-reduced-motion`; đoạn giới thiệu hero có vệt sáng lướt lặp liên tục (`.shiny-text`, theo ShinyText của React Bits — chữ `ink-soft`, vệt `ink`, không dùng màu sáng trên nền trắng), cũng tắt khi giảm chuyển động — không dùng ở section khác.
 - **Chống "AI slop"** (rà 23/12/2026 — không đưa lại các mẫu rập khuôn sau):
   - Không nhãn đánh số kiểu `01 —— TÊN SECTION` trên tiêu đề, không đánh số 01/02/03 cho thẻ, concept, menu khi thứ tự không mang nghĩa.
   - Không chữ IN HOA giãn chữ cho nút, menu, nhãn — dùng chữ thường (sentence case), 15px trở lên; dấu tiếng Việt in hoa bị chồng, khó đọc.
-  - Không chữ nghiêng nhấn trong tiêu đề, không ảnh "polaroid" chồng mép, không chỉ báo "cuộn để khám phá", không câu trích dẫn không có nguồn (pull quote bịa), không vạch đậm bên trái làm trang trí.
+  - Không chữ nghiêng nhấn trong tiêu đề, không ảnh "polaroid" chồng mép (ngoại lệ theo ảnh mẫu người dùng gửi: khối Giới thiệu và khối Kho váy — ảnh viền trắng nghiêng nhẹ + ghi chú viết tay `font-hand` là tên concept / tên mẫu thật; không dùng ở section khác), không chỉ báo "cuộn để khám phá", không câu trích dẫn không có nguồn (pull quote bịa), không vạch đậm bên trái làm trang trí.
   - Không lặp cùng một câu/nút trong mọi ô (vd. "Liên hệ để nhận báo giá" ×6) — nói một lần ở phần mô tả; hành động phụ trong lưới dùng `textLink`, không dùng nút viền to lặp lại.
-  - Không dùng một ảnh ở hai section; ảnh bìa concept chọn qua trường `cover` trong `lib/data/collections.ts`.
+  - Không dùng một ảnh ở hai section; ảnh trong cụm ảnh bộ sưu tập chọn qua trường `mosaic` trong `lib/data/collections.ts` (bỏ ảnh đã dùng ở section khác).
   - Không dùng chữ thay icon (vd. chữ "Zalo" làm icon trong danh sách); chỉ giữ `ZaloBadge` ở nút nổi và form.
-  - Hiệu ứng hiện dần: một lần cho mỗi khối, không stagger từng dòng chữ.
+  - Hiệu ứng hiện dần: một lần cho mỗi khối, không stagger từng dòng chữ. Ngoại lệ người dùng yêu cầu: **riêng tiêu đề hero** hiện từng từ từ mờ → rõ (`components/ui/blur-text.tsx`, CSS thuần, chạy một lần khi tải, tắt khi `prefers-reduced-motion`) — không dùng cho tiêu đề section khác.
 - **Không** dùng màu có sắc độ (gold, be, hồng, `#EFE8DC`…) — đó là dư âm của template cũ, phải loại bỏ dần khi chạm tới.
 - **Không** bật dark mode tự động theo hệ thống (xoá khối `prefers-color-scheme: dark` hiện có khi làm phần giao diện).
 - Font phải có subset `vietnamese` (kiểm tra khi dùng `next/font/google`). Geist hiện tại chỉ load `latin` → thay khi dựng giao diện.
